@@ -1,6 +1,6 @@
 :og:title: Python for Scientific Computing
 :disabled:og:image: https://www.aalto.fi/sites/g/files/flghsv161/files/styles/o_914w_ah_n/public/2023-10/PFSC23.png
-:disabled:og:image:alt: Python for Scientific Computing course logo with date of 7-10/11/2026, twitch.tv/coderefinery, and partner logos
+:disabled:og:image:alt: Python for Scientific Computing course logo with date of 24-26/11/2026, twitch.tv/coderefinery, and partner logos
 :description: 24-26 Nov 2026, An online course designed for scientists and researchers in intermediate and practical Python skills.
 
 ==========================================================
@@ -9,8 +9,10 @@ Nov 24th - Nov 26th 2026 / Python for Scientific Computing
 
 .. admonition:: News and Important info
 
-   * We are updating the content for this year's run. 
    * `Course material <https://aaltoscicomp.github.io/python-for-scicomp/>`__
+   * This year's recordings on `YouTube
+     <https://www.youtube.com/playlist?list=PLTc_oUkEoDRs>`__
+   * `Archived Q&A <https://hackmd.io/@AaltoSciComp/pfsc26>`__
    * Last year run on `YouTube
      <https://www.youtube.com/watch?v=goFQSVQojMc&list=PLZLVmS9rf3nPYGcdalc8N2Qd7V3QY_MqS>`__
 
@@ -60,7 +62,7 @@ if attending a single lesson.
 
 .. warning::
 
-   **Timezones!** Times in this page in the Europe/Helsinki timezone.
+   **Timezones!** Times on this page are in the Europe/Helsinki timezone.
    **In Central Europe, the course starts at 8:50!** (`convert 9:50
    Helsinki to your timezone
    <https://arewemeetingyet.com/Helsinki/2026-11-24/9:50>`__)
@@ -72,36 +74,38 @@ if attending a single lesson.
   intro already starts then.
 - Tue 24.nov, 9:50-15:00
 
-  - 09:50 Icebreakers and warming up (Enrico)
-  - 10:00 :doc:`Intro <python-for-scicomp/intro>` (Enrico)
-  - 10:15  `Jupyter <https://aaltoscicomp.github.io/python-for-scicomp/jupyter/>`__ (Diana, Hemanadhan)
-  - 11:00  `NumPy <https://aaltoscicomp.github.io/python-for-scicomp/numpy/>`__ (Marijn, Susa)
+  - 09:50 Icebreakers and warming up (Richard, Enrico, other morning instructors)
+  - 10:00 :doc:`Intro <python-for-scicomp/intro>` (Richard)
+  - 10:15 `Jupyter <https://aaltoscicomp.github.io/python-for-scicomp/jupyter/>`__ (Diana, Hemanadhan)
+  - 10:50 *10 minutes break*
+  - 11:00 `NumPy <https://aaltoscicomp.github.io/python-for-scicomp/numpy/>`__ (Marijn, Susa)
   - 12:00 Lunch break
-  - 13:00 `Pandas <https://aaltoscicomp.github.io/python-for-scicomp/pandas/>`__ (Ashwin, Susa)
-  - 14:30 `Xarray <https://aaltoscicomp.github.io/python-for-scicomp/xarray/>`__ (Marijn, Thomas)
+  - 13:00 `NumPy continued <https://aaltoscicomp.github.io/python-for-scicomp/numpy/>`__ (Marijn, Susa)
+  - 13:15 Tabular data with `Pandas <https://aaltoscicomp.github.io/python-for-scicomp/pandas/>`__ (Marijn, Susa)
+  - 14:00 *10 minutes break*
+  - 14:10 Multi-dimensional data with `Xarray <https://aaltoscicomp.github.io/python-for-scicomp/xarray/>`__ (Marijn, Thomas)
   - 15:00 End of day 1
 
 - Wed 25.nov, 9:50-15:00
 
-  - 09:50  Icebreakers and warming up (Enrico)
-  - 10:00 `Plotting with Vega-Altair <https://aaltoscicomp.github.io/python-for-scicomp/plotting-vega-altair/>`__ (Simo, Thomas)
-  - 11:30 `Working with data <https://aaltoscicomp.github.io/python-for-scicomp/work-with-data/>`__ (Thomas, Simo)
+  - 09:50 Icebreakers and warming up (Enrico and morning instructors)
+  - 10:00 `Plotting with Vega-Altair <https://aaltoscicomp.github.io/python-for-scicomp/plotting-vega-altair/>`__ (Simo, Frankie)
+  - 11:30 `Working with data <https://aaltoscicomp.github.io/python-for-scicomp/work-with-data/>`__ (Thomas, Jarno)
   - 12:00 Lunch break
-  - 13:00 `Scripts <https://aaltoscicomp.github.io/python-for-scicomp/scripts/>`__ (Thomas, Luca)
-  - 14:10 `Profiling <https://aaltoscicomp.github.io/python-for-scicomp/profiling/>`__ (Simo, Susa)
-  - 14:30 `Library ecosystem <https://aaltoscicomp.github.io/python-for-scicomp/libraries/>`__ (Thomas, Luca)
+  - 13:00 `Scripts <https://aaltoscicomp.github.io/python-for-scicomp/scripts/>`__ (Thomas, Frankie)
+  - 14:10 `Profiling <https://aaltoscicomp.github.io/python-for-scicomp/profiling/>`__ (Jarno, Susa)
+  - 14:30 `Library ecosystem <https://aaltoscicomp.github.io/python-for-scicomp/libraries/>`__ (Thomas, Frankie)
   - 15:00 End of day 2
 
 - Thu 26.nov, 9:50-15:00
 
-
-  - 09:50  Icebreakers and warming up (Enrico)
-  - 10:00 `Parallel programming intro <https://aaltoscicomp.github.io/python-for-scicomp/parallel/>`__ (Johan, Susa, Lauri)
-  - 11:30 `Cython <https://aaltoscicomp.github.io/python-for-scicomp/cython/>`__ (Lauri, Ashwin)
+  - 09:50 Icebreakers and warming up (Enrico and morning instructors)
+  - 10:00 `Parallel programming intro <https://aaltoscicomp.github.io/python-for-scicomp/parallel/>`__ (Jarno, Lauri)
+  - 11:30 `Cython <https://aaltoscicomp.github.io/python-for-scicomp/cython/>`__ (Ashwin, Lauri)
   - 12:00 Lunch break
-  - 13:00 `Packaging <https://aaltoscicomp.github.io/python-for-scicomp/packaging/>`__ (Ashwin, Simo)
-  - 14:00 `Dependency management <https://aaltoscicomp.github.io/python-for-scicomp/dependencies/>`__ (Simo, Sabry)
-  - 14:50 :doc:`Outro <python-for-scicomp/outro>`
+  - 13:00 `Packaging <https://aaltoscicomp.github.io/python-for-scicomp/packaging/>`__ (Jarno, Patricia)
+  - 14:00 `Dependency management <https://aaltoscicomp.github.io/python-for-scicomp/dependencies/>`__ (Jarno, Thomas)
+  - 14:50 :doc:`Outro <python-for-scicomp/outro>` (Enrico)
   - 15:00 End of day 3 + zoom discussion
 
 
@@ -129,7 +133,7 @@ takes some effort to get ready.  Browse these resources:
 * `Attending a livestream workshop
   <https://coderefinery.github.io/manuals/how-to-attend-stream/>`__,
   good to read in detail.
-* `How to use HackMD to take answer questions and hold discussions <https://coderefinery.github.io/manuals/hackmd-mechanics/>`__.
+* `How to use HackMD to ask and answer questions and hold discussions <https://coderefinery.github.io/manuals/hackmd-mechanics/>`__.
 * It is useful to `watch <https://youtu.be/56p6xX0aToI>`__ or `read
   <https://scicomp.aalto.fi/scicomp/shell/>`__ the Linux shell crash
   course, since these basic command line concepts are always useful.
@@ -144,10 +148,11 @@ a little extra work. The certificate is equivalent to 1 ECTS and your study
 supervisor will be able to register it as a credit in your university study
 credit system. Please make sure that your supervisor/study program accepts it.
 
-Learners with a valid Aalto student number will get the credit via the course [SCI-L1010 Scientific Computing Skills](https://mycourses.aalto.fi/course/section.php?id=275224).
+Learners with a valid Aalto student number will get the credit via the
+course `SCI-L1010 Scientific Computing Skills <https://mycourses.aalto.fi/course/section.php?id=275224>`__.
 
 To obtain a certificate/credit, we expect you to have registered to the course by 26/11/2026, 
-follow the 4 sessions and provide us with at least the following 5 documents via email
+follow the 3 sessions and provide us with at least the following 4 documents via email
 (1 text document, 3 or more python scripts/notebooks). **Please remember to add your name and surname to all submitted files. Only submissions coming from an email address of a higher education organisation will be processed.**
 
 - **1 text document** (PDF or txt or anything for text): For each of the 3 days, write a short paragraph (learning diary) to highlight
@@ -160,9 +165,9 @@ follow the 4 sessions and provide us with at least the following 5 documents via
   research. There is no right or wrong way of doing this, but please submit a
   python script/notebook that we are eventually able to run and test on our local computers. This is an opportunity for you to learn and experiment.
 
-These 4 (or more) documents should be sent before 31/December/2026 23:59CET to scip@aalto.fi.
+These 4 (or more) documents should be sent before 31/December/2026 23:59EET to scip@aalto.fi.
 If the evaluation criteria are met for each of the 4 (or more) documents, you will receive
-a certificate by middle of January 2026. Please note that we do not track course attendance and if you missed one
+a certificate by middle of January 2027. Please note that we do not track course attendance and if you missed one
 session, recordings will be available on Twitch immediately after the streaming ends.
 
 As this is a very simple homework, the use of generative AI (like ChatGPT) is not allowed. We also have access to ChatGPT and we know how to write prompts that can generate the answers to these homework, so it is very easy for us to check when AI was used. We value your words and code with typos or grammar mistakes, and we do not need a polished AI version. This is an opportunity for you to learn, and you won't learn from copy-pasting generated answers. Submissions suspected of being generated by AI will be rejected.
@@ -178,7 +183,7 @@ This is a large course, and we will have many diverse groups attending
 it.  There will be people attending at all different levels, from
 "just learned Python" to "been using Python for a while and want to
 see some tips and tricks".  Everyone will choose their own path, some
-people will be more hands-on or more "watching".  Everyone is be both
+people will be more hands-on or more "watching".  Everyone is both
 a teacher and a learner.  Even our instructors are always learning
 things and make mistakes (and this is part of the point!).  Please
 learn from our mistakes, too!
@@ -187,7 +192,7 @@ This course consists of both lectures, hands-on exercises, and demos.
 It is designed to have a range of basic to advanced topics: there
 should be something for everyone.
 
-The main point this course is the exercises.  If you are with a group,
+The main point of this course is the exercises.  If you are with a group,
 we hope people to work together and help each
 other.  We expect everyone to help each other as best as they can with
 respect for different levels of knowledge - at the same time be aware
@@ -240,23 +245,22 @@ own audience.
 * `University of Iceland <https://english.hi.is/>`__
   
 
-..
+**Instructors:**
 
-  * Richard Darst (ASC, Aalto University) (instructor, instructor coordinator, director)
-  * Enrico Glerean (ASC, Aalto University) (instructor, coordinator, communication, helper)
-  * Johan Hellsvik (PDC, NAISS, KTH) (instructor, helper)
-  * Diana Iusan (`UPPMAX <https://www.uppmax.uu.se/>`__, NAISS, Uppsala University) (instructor, helper)
-  * Ashwin Mohanan (ENCCS / RISE) (instructor, helper)
-  * Thomas Pfau (ASC, Aalto University) (instructor, helper)
-  * Sabry Razick (University of Oslo) (instructor, helper)
-  * Simo Tuomisto (ASC, Aalto University) (instructor, helper)
-  * Marijn Van Vliet (Aalto University) (instructor, helper)
-  * Susanne Merz (ASC, Aalto University)(instructor, helper)
-  * Hemanadhan Myneni (University of Iceland)(instructor, helper)
-  * Lauri Niemi (CSC - IT Center for Science)(instructor, helper)
-  * Luca Ferranti (ASC, Aalto University)(instructor, helper)
-  * ...
- 
+* Richard Darst (Aalto Scientific Computing, Aalto University)
+* Enrico Glerean (Aalto Scientific Computing, Aalto University)
+* Diana Iusan (`UPPMAX <https://www.uppmax.uu.se/>`__, Uppsala University)
+* Patricia Leon (Aalto Scientific Computing, Aalto University)
+* Susanne Merz (Aalto Scientific Computing, Aalto University)
+* Ashwin Mohanan (`RISE Research Institutes of Sweden <https://www.ri.se/en/person/ashwin-mohanan>`__)
+* Hemanadhan Myneni (`University of Iceland <https://english.hi.is/staff/myneni>`__)
+* Lauri Niemi (CSC - IT Center for Science)
+* Thomas Pfau (Aalto Scientific Computing, Aalto University)
+* Jarno Rantaharju (Aalto Scientific Computing, Aalto University)
+* Frankie Robertson (University of Helsinki)
+* Simo Tuomisto (Aalto Scientific Computing, Aalto University)
+* Marijn van Vliet (Aalto Scientific Computing, Aalto University)
+
 ...and many more `contributors to the learning materials on Github <https://github.com/AaltoSciComp/python-for-scicomp/graphs/contributors>`__.
 
 
@@ -279,14 +283,13 @@ See also
 * https://coderefinery.org
 * https://scicomp.aalto.fi/training/
 
-.. admonition:: Last year edition
+.. admonition:: This year's edition
 
    * Links
 
      * `Course material <https://aaltoscicomp.github.io/python-for-scicomp/>`__
-     * Watch here: https://twitch.tv/coderefinery/
      * `YouTube playlist (processed, later that day)
-       <https://www.youtube.com/playlist?list=PLZLVmS9rf3nNI3oQEqSJW6yXltOAZnkpa>`__
+       <https://www.youtube.com/playlist?list=PLTc_oUkEoDRs>`__
        `Twitch videos (raw, for 7 days, immediately available)
        <https://www.twitch.tv/coderefinery/videos>`__
-     * Archived Q&A (coming as the course progresses)
+     * `Archived Q&A <https://hackmd.io/@AaltoSciComp/pfsc26>`__
