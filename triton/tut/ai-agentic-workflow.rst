@@ -46,7 +46,7 @@ the user's request.
 Harness
 ~~~~~~~
 
-Harness is a program that run agents. It starts gives agents a possibility of
+Harness is a program that run agents. It starts giving agents a possibility of
 doing tool calls that can affect the real world.
 
 Typical tool calls include:
@@ -258,10 +258,17 @@ apply automatically::
            ln -sfn "$d" ~/.codex/skills/"$(basename "$d")"
          done
 
+.. warning::
+
+   Skills can be a prompt-injection vector (see the risk table in
+   :doc:`/triton/usage/ai-agents`).  Treat every skill as executable
+   third-party content: read its instructions and scripts before adding
+   it, and reject any skill that asks for credentials, weakens
+   confirmation settings, or sends project data elsewhere. 
 Triton agent rules
 ~~~~~~~~~~~~~~~~~~
 
-Agent harnesses store persistent rulhttps://github.com/AaltoSciComp/scicomp-docs/pull/840es under different names
+Agent harnesses store persistent rules under different names
 (``CLAUDE.md``, ``AGENTS.md``, Cursor/Codex user rules, and so on).  Use
 **global rules** for every session on Triton, and **project rules** for one
 repository's modules, data paths, and job conventions.  Keep both short
@@ -301,74 +308,96 @@ your agent loads.
 
 For project rules, tell the agent which modules or containers to reuse,
 where data and job output go (not ``$HOME``), and the usual partition /
-time / memory / CPU or GPU and array layout for this repository.
+time / memory / CPU or GPU and array layout for this repository.  Example
+template (replace the placeholders)::
+
+   * Read this project's documentation, existing job scripts, module
+     setup, and environment files before creating or changing them.
+   * Software stack (do not invent a new one unless the user asks):
+     modules: <MODULE LIST>
+     container or environment: <PATH OR NAME>
+   * Data, job output, and temporary files go here (not $HOME):
+     <PROJECT DATA PATH, e.g. $WRKDIR/...>
+     <JOB OUTPUT PATH>
+   * Job-script conventions unless the user asks to change them:
+     partition: <PARTITION>
+     typical time / memory / CPUs or GPUs: <VALUES>
+     array layout: <HOW TASKS ARE GROUPED>
+     output paths: <SLURM -o/-e OR EQUIVALENT>
 
 Testing out your new workflow
 -----------------------------
 
-Put the pieces from the sections above together and run the agent **inside
-moat**.
-
-On Triton, load the ``moat-agents`` module.  It provides `moat
-<https://github.com/AaltoRSE/moat>`__ (the container sandbox) and
-`moat-install <https://github.com/AaltoRSE/moat-install>`__ (one-shot
-configuration of the harnesses in moat's image: Codex, Claude Code,
-OpenCode, pi, and others).  One shared fake home holds every agent's
-config; the directory you start ``moat run`` from is mounted into the
-container.
-
-**Host vs container.**  ``module load moat-agents`` and ``moat-install``
-run on the **login node** (the host).  Only ``moat run`` starts the
-Apptainer container.  Endpoint checks, API-key prompts, and writing
-configs under the home base all happen on the host before any container
-starts.
+Put the pieces from the sections above together.  Use the recommended
+automatic endpoint setup from *Using moat to secure your harnesses*, then
+add Triton skills / rules / MCP inside the moat home, and run a short test.
 
 #. **Connect.**  SSH to the coding-agent login node::
 
       ssh <username>@code.triton.aalto.fi
 
-   See :doc:`connecting` if you are newhttps://github.com/AaltoSciComp/scicomp-docs/pull/840 to Triton.
+   See :doc:`connecting` if you are new to Triton.
 
-#. **Load the module**::
+#. **Configure endpoints** (once)::
 
       module load moat-agents
+      moat-install
 
-#. **First-time setup with** ``moat-install``::
+   When prompted, provide your LLM gateway key and/or Aalto Azure API key.
+   This runs on the login node and writes harness configs into moat's shared
+   home base.  Details are under *Using moat to secure your harnesses*
+   above.
 
-      moat-install --no-verify
+#. **Teach and ground inside moat.**  Open a shell in the container so
+   skills, rules, and MCP land in the fake home (not your real
+   ``$HOME``)::
 
-   It reads API keys from the env vars named in the specification (or
-   prompts for them) and writes harness configs under the home base.
-   Re-runs with the same inputs are safe.  On Triton, include
-   ``--no-verify``: the optional Python reachability probe often fails
-   on SSL / CA trust even when ``curl`` to the gateway works.  That
-   probe runs on the host, not inside moat.
+      moat run -n agents bash
 
-#. **Teach and ground in the fake home.**  Enable the SciComp docs MCP
-   under the home base, as
-   described under `MCP server`_ above.  Do this in the fake home, not
-   your real ``$HOME``. 
+   Then, still inside that shell:
+
+   - symlink the Triton skills (`Triton skills`_ above),
+   - add the ``triton-rules.md`` pointer (`Triton agent rules`_ above),
+   - enable the SciComp docs MCP (`MCP server`_ above).
+
+   Exit the container with ``exit`` when finished.
 
 #. **Pick a project directory**::
 
       mkdir -p ~/demo && cd ~/demo
       # … add or clone a small project …
 
-#. **Quick test**::
+#. **Quick test.**  From the project directory, start a harness inside
+   moat:
 
-      moat run -n agents codex
+   .. tabs::
 
-   Give a small concrete task (finish a half-written script, run it, report what changed),
-   approve actions on request, and check ``/mcp`` inside the session.
-   Review every change before you rely on it. 
+      .. tab:: OpenCode
 
-   Other harnesses use the same environment::
+         ::
 
-      moat run -n agents opencode
-      moat run -n agents pi
+            moat run -n agents opencode
 
-   ``moat run -n agents`` without a command opens a ``bash`` shell in the
-   container.
+         Ask OpenCode to finish a half-written script in the current
+         directory, run it, and summarize what changed.  Approve tool
+         calls as prompted, then check that MCP / skills are available
+         in the session.
+
+      .. tab:: Codex
+
+         ::
+
+            moat run -n agents codex
+
+         Give the same kind of small task as above, approve actions on
+         request, and verify MCP with ``/mcp`` (and skills with
+         ``/skills`` if available).
+
+   Review every change before you rely on it.  The first ``moat run``
+   may take a while while the container image is pulled.
+
+   ``moat run -n agents`` (or ``moat run -n agents bash``) without a
+   harness name opens a shell in the container.
 
 
 
@@ -376,7 +405,7 @@ See also
 --------
 
 * :doc:`AI agents on Triton </triton/usage/ai-agents>` — risks, accounts,
-  sandboxing with moat, custom LLM APIs, and longer configuration notes
+  YOLO policy, and sandbox expectations
 * `docs MCP guide
   <https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__
 * `ASC LLM examples <https://github.com/AaltoSciComp/llm-examples>`__

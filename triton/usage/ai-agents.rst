@@ -14,10 +14,11 @@ and more broadly on any computer you use.
 
 .. warning::
 
-   30/10/2026: We are contacting users who are running agents on triton main login node. 
+   30/10/2026: We are contacting users who are running agents on triton main login node.
    Please move your coding agents to ``code.triton.aalto.fi``. "YOLO" mode is not allowed.
-   We are working on step-by-step guidelines on how to run agents inside containers.
-   
+   For step-by-step setup with moat, see
+   :doc:`/triton/tut/ai-agentic-workflow`.
+
 
 
 How do I run a coding agent? Am I running an agent on Triton?
@@ -47,16 +48,17 @@ It depends on your workflow. Here are some of the most common setups:
    start a command line agent such as Claude Code or OpenAI Codex. The agent runs on the
    login node and sends your code and other data it can access to the remote LLM provider.
 
-#. **Coding agent on a dedicated node** You request resources via ``srun`` or ``sbatch`` and run the 
-   agent in the allocated node.  
+#. **Coding agent on a dedicated node** You request resources via ``srun`` or ``sbatch`` and run the
+   agent in the allocated node.
 
+For scenarios 3–5 on Triton, prefer running the agent inside moat.  See
+:doc:`/triton/tut/ai-agentic-workflow`.
 
-*We are working on step-by-step instructions for the last two scenarios.*
-
-Please note that if you are conneting to ``triton.aalto.fi`` with your coding tool (VScode, Claude code, 
-Codex, PyCharm, ...) please use the dedicated login node ``code.triton.aalto.fi`` instead of ``triton.aalto.fi``. 
-From November 2026 we will contact users who are running coding agents on triton main login node and ask them to move
-to the dedicated node.
+Please note that if you are connecting to ``triton.aalto.fi`` with your coding tool (VS Code,
+Claude Code, Codex, PyCharm, …) please use the dedicated login node
+``code.triton.aalto.fi`` instead of ``triton.aalto.fi``. From November 2026 we will contact
+users who are running coding agents on the Triton main login node and ask them to move to
+the dedicated node.
 
 
 
@@ -200,251 +202,67 @@ to buy the service from the provider (e.g. OpenAI for Codex or Anthropic for Cla
 GitHub Copilot allows some free credits for GitHub accounts that are
 `registered as a teacher <https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher>`__
 (in practice this is suitable for any Aalto researcher or academic staff, since they are all
-teaching assistants or supervisors/mentors of other students or researchers). There are however
-ways to use open-source large language models, especially those hosted locally. See the section below.
-
-Practical guidance for configuring and using AI agents
--------------------------------------------------------
-
-AI agents are developing rapidly, so the practices in
-this section are not necessarily the best or final approaches.
-We will update our recommendations here based on users' feedback.
-These are techniques we have found useful and good starting points.  We welcome
-suggestions and reviews.  An agent's configuration does not make it safe by
-itself: remain present, review proposed actions, and follow the precautions
-above.
+teaching assistants or supervisors/mentors of other students or researchers). There are also
+Aalto-hosted options: the `local LLM gateway </aalto/llm-web-apis/>`__ and the
+`Aalto AI APIs <https://www.aalto.fi/en/services/aalto-ai-apis>`__.
 
 
+Policy notes for Triton
+-----------------------
 
-.. warning:: 
+.. warning::
 
    **Why is full auto-approval mode (aka YOLO) not allowed on Triton?**
 
    "YOLO" mode (automatic execution without *any* human approval) removes an
    important safety checkpoint: the human in the loop. This is sometimes run as
-   "dangerously-skip-permissions" option in coding agents. On a shared HPC cluster, even an
-   unintended action can affect other users or the entire system.
+   the "dangerously-skip-permissions" option in coding agents. On a shared HPC
+   cluster, even an unintended action can affect other users or the entire
+   system.
 
-   For example, an agent might access other users' accidentally
-   writable directories, overload the Slurm controller with frequent
-   queries, or submit thousands of jobs without supervision.
+   For example, an agent might access other users' accidentally writable
+   directories, overload the Slurm controller with frequent queries, or submit
+   thousands of jobs without supervision.
 
-   **Selecting a working directory or specifying some "skills" in the system prompt
-   is not necessarily a security boundary.** 
-   Agents generally inherit your filesystem permissions,
-   and instructions or skills alone cannot guarantee safe behaviour.
+   **Selecting a working directory or specifying some "skills" in the system
+   prompt is not necessarily a security boundary.** Agents generally inherit
+   your filesystem permissions, and instructions or skills alone cannot
+   guarantee safe behaviour.
 
-   While sandboxing and containers can mitigate some risks, these
-   protections must be technically enforced and correctly configured by each user.
-   We cannot rely solely on individual users to configure and
-   continuously supervise unrestricted agents.
+   While sandboxing and containers can mitigate some risks, these protections
+   must be technically enforced and correctly configured by each user. We
+   cannot rely solely on individual users to configure and continuously
+   supervise unrestricted agents.
 
    **For these reasons, YOLO mode is not permitted on Triton.**
 
+Agents and their commands usually inherit your file permissions. Selecting a
+project directory does not by itself keep the agent out of ``$HOME`` (API keys,
+SSH config, and other secrets). Prefer approval for commands and file changes,
+and for stronger isolation run the agent in a container that exposes only the
+directories it needs (`moat <https://github.com/AaltoRSE/moat>`__). Isolation
+does not make sensitive data safe to send to an external model provider, so the
+data-handling requirements above still apply.
+
+Put API keys in environment variables or the agent's secret store — not in a
+repository, rule, skill, prompt, shell history, or command-line argument.
+Restrict permissions on any file that contains a credential.
 
 
-Restricting file-system access and review agent actions
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Getting started
+---------------
 
-Agents and their commands usually inherit your file permissions.  Selecting a
-project directory does not necessarily prevent the agent process to 
-access to your home directory, which may contain API keys, SSH configuration, and other secrets.
+For configuring harnesses with ``moat`` / ``moat-install``, Triton skills and
+rules, the SciComp docs MCP (``search_scicomp_docs``), and a quick test, see
+:doc:`/triton/tut/ai-agentic-workflow`.
 
-Use the harness's sandbox settings to restrict access to the workspace, prefer
-read-only access where possible, and require approval for commands and file
-changes.  Avoid ``full access``, avoid running agents that never ask for approval
-and test what is actually blocked.  For stronger
-isolation, use an operating-system sandbox, container, or virtual machine that
-exposes only the required project directories.
+Further references:
 
-The `AI tools in a container <https://github.com/AaltoRSE/moat>`__
-repository provides a command line tool for running AI tools inside an Apptainer container
-with restricted access to the folders that you want to make visible to the agent.  
-Isolation does not make sensitive data safe to send to an external model provider, 
-so the data-handling requirements above still apply.  Ask
-at the :ref:`daily garage help session <garage>` if you need help choosing an
-isolation method for Triton. We are working on detailed guidelines on how to run ``moat`` using
-our local LLM endpoint.
+* `ASC LLM examples <https://github.com/AaltoSciComp/llm-examples>`__ —
+  connecting software to Aalto Azure OpenAI and the LLM Gateway
+* `docs MCP guide
+  <https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__
+* `triton-skills <https://github.com/AaltoSciComp/triton-skills>`__ /
+  ``/scratch/shareddata/triton-skills/`` on Triton
 
-
-Configuring AI agents to use a custom model API (often openAI-compatible API)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Some agent harnesses can use a custom or OpenAI-compatible API instead of the
-vendor's default service.  The exact setting names differ between agents, but
-the setup usually requires:
-
-* the API provider or protocol (often ``openai`` or ``openai-compatible``);
-* the API base URL;
-* a model or Azure deployment name; and
-* an API key or other authentication token.
-
-To configure one:
-
-#. Request access to the service and obtain its current base URL, available
-   model names, and authentication instructions.
-#. Follow your agent's documentation for a custom provider or base URL.
-   Azure OpenAI may additionally require a deployment name and API version.
-#. Put credentials in environment variables or the agent's secret store, not
-   in a repository, rule, skill, prompt, shell history, or command-line
-   argument.  Restrict permissions on any file containing a credential.
-#. Start with a small test.
-
-The `ASC LLM examples <https://github.com/AaltoSciComp/llm-examples>`__
-repository contains examples for connecting software to the `Aalto Azure
-OpenAI API <https://www.aalto.fi/en/services/aalto-ai-apis>`__ and the `Aalto
-LLM Gateway <https://github.com/AaltoSciComp/llm-gateway>`__.
-
-If you are uncertain which service fits your use case or have problems
-configuring the agent, contact the :ref:`daily garage help session <garage>`.
-
-Recommended global rules and project rules for Triton projects
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Agent harnesses use different names and locations for persistent instructions.
-Global rules should apply to every session on Triton, while project rules
-should describe the conventions and resources of one repository.  Keep both
-short enough that the agent can follow them reliably.
-
-Example global rules to copy into any coding agent that runs on Triton
-(for example ``CLAUDE.md``, ``AGENTS.md``, Cursor/Codex user rules, or
-the agent's equivalent).
-
-.. code-block:: text
-
-   You are working on the Triton HPC cluster at Aalto University.
-   Follow these rules and fetch the linked pages when you need
-   site-specific details.  If the search_scicomp_docs MCP tool is
-   available, use it before guessing Triton-specific commands or limits.
-
-   * Never read, print, move, or commit credentials. 
-   * Do not run git commands.  Suggest the exact commands and let the
-     user run them in a separate terminal.  Do not use git credentials.
-   * Before installing a software, search with
-     module spider and reuse existing modules.  If something is
-     missing, ask the user for approval before the installation. 
-     https://scicomp.aalto.fi/triton/tut/modules/
-   * Before proposing a job, verify time, memory, CPUs, GPUs, and
-     partition against the Triton documentation:
-     https://scicomp.aalto.fi/triton/tut/slurm/
-     https://scicomp.aalto.fi/triton/tut/serial/
-     https://scicomp.aalto.fi/triton/tut/array/
-     https://scicomp.aalto.fi/triton/tut/parallel/
-     https://scicomp.aalto.fi/triton/tut/gpu/
-   * Ask before submitting or cancelling jobs, deleting files, or
-     changing permissions.
-   * Do not submit large numbers of small jobs individually.  Group
-     short tasks or use Slurm arrays (see the array tutorial above).
-   * Do not poll the queue aggressively.  Wait at least 15 seconds
-     between squeue/sacct calls, and stop watchers when they are no
-     longer needed:
-     https://scicomp.aalto.fi/triton/tut/monitoring/
-   * Keep computation data out of $HOME.  $WRKDIR and scratch are not
-     backed up:
-     https://scicomp.aalto.fi/triton/tut/storage/
-   * Avoid producing large numbers of small files or unnecessarily
-     frequent logs and checkpoints:
-     https://scicomp.aalto.fi/triton/usage/smallfiles/
-   * Make small, reviewable changes.  Test with a small input before
-     scaling up, preserve important outputs, and report commands, job
-     IDs, and generated files to the user.
-   * Save work frequently.  Do not rely on long unsupervised sessions
-     on the login node.
-   * When Triton documentation and project instructions disagree,
-     follow the project for how this repository runs, and Triton docs
-     for cluster limits.  Stop and ask if the requested action still
-     conflicts.
-
-Example project rules to copy into the repository (then replace the
-placeholders):
-
-.. code-block:: text
-
-   * Read this project's documentation, existing job scripts, module
-     setup, and environment files before creating or changing them.
-   * Software stack (do not invent a new one unless the user asks):
-     modules: <MODULE LIST>
-     container or environment: <PATH OR NAME>
-   * Data, job output, and temporary files go here (not $HOME):
-     <PROJECT DATA PATH, e.g. $WRKDIR/...>
-     <JOB OUTPUT PATH>
-   * Job-script conventions unless the user asks to change them:
-     partition: <PARTITION>
-     typical time / memory / CPUs or GPUs: <VALUES>
-     array layout: <HOW TASKS ARE GROUPED>
-     output paths: <SLURM -o/-e OR EQUIVALENT>
-
-Recommended skills for Triton projects
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-A *skill* is a reusable how-to bundle: instructions, and often scripts or
-reference files, that the agent loads when it needs them.  Unlike the rules above (which set
-constraints), a skill describes *how* to carry out a specific task: which
-page to fetch, which commands to run, what output to check.  Example skills
-for Triton projects:
-
-* **Triton documentation lookup:** Fetch the relevant Triton page, extract the
-  site-specific limit or command, and cite it before proposing an action.
-* **Slurm job preparation:** Draft or validate ``#SBATCH`` lines against this
-  project's conventions and the Triton tutorials; group short tasks into
-  arrays; require user approval before running ``sbatch``.
-* **Job monitoring and diagnosis:** Observe the polling interval in the rules
-  above; inspect logs; after completion run ``seff`` or ``slurm history`` and
-  suggest resource adjustments based on the evidence.
-* **Software environment setup:** Use ``module spider`` to discover what is
-  already installed, then reproduce this project's documented module,
-  container, or environment stack.
-
-.. warning::
-
-   Skills can be a prompt-injection vector; see the **Prompt injection** row
-   above.  Treat every skill as executable third-party content: read all of
-   its instructions and scripts before adding it, and reject any skill that
-   asks for credentials, weakens confirmation settings, or sends project
-   data elsewhere.
-
-
-SciComp docs MCP tool (``search_scicomp_docs``)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Agents often invent plausible but wrong Slurm flags, partitions, or module
-names.  An MCP (`Model Context Protocol
-<https://modelcontextprotocol.io>`__) tool can give the agent a grounded
-search over the SciComp documentation instead of guessing from memory.
-
-On ``code.triton.aalto.fi`` (the login node for coding agents) you can connect
-directly to the hosted SciComp Docs MCP.  It exposes one tool,
-``search_scicomp_docs``, which ranks relevant pages and returns excerpts with
-published ``https://scicomp.aalto.fi/`` URLs. 
-
-Full client notes are in the `docs MCP guide
-<https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__.
-
-**Connect (client config).**  Add this to your MCP client settings (Cursor
-example: MCP servers config):
-
-.. code-block:: json
-
-   {
-     "mcpServers": {
-       "scicomp-docs": {
-         "url": "https://docs.triton.aalto.fi/mcp/"
-       }
-     }
-   }
-
-Restart or reload MCP if your client requires it, then confirm
-``search_scicomp_docs`` appears in the tool list.  With Codex you can instead
-run:
-
-.. code-block:: bash
-
-   codex mcp add scicomp-docs --url https://docs.triton.aalto.fi/mcp/
-
-**When the tool is used.**  Pose a docs question in chat; the agent should
-call ``search_scicomp_docs`` and cite the returned ``https://scicomp.aalto.fi/``
-URLs.  For example: “How do I request a GPU on Triton?”, “Where is the Aalto
-storage quota documentation?”, or “What is the policy for AI agents on
-Triton?”.  In agent / auto mode, if the agent needs Triton or SciComp facts
-(partitions, modules, quotas, Slurm, policy, …), it may call the same tool
-without you mentioning docs.
+Ask at the :ref:`daily garage help session <garage>` if you need help.
