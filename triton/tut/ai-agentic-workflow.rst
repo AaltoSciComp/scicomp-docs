@@ -264,7 +264,8 @@ apply automatically::
    :doc:`/triton/usage/ai-agents`).  Treat every skill as executable
    third-party content: read its instructions and scripts before adding
    it, and reject any skill that asks for credentials, weakens
-   confirmation settings, or sends project data elsewhere. 
+   confirmation settings, or sends project data elsewhere.
+
 Triton agent rules
 ~~~~~~~~~~~~~~~~~~
 

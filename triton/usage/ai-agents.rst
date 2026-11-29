@@ -238,10 +238,12 @@ Policy notes for Triton
 
 Agents and their commands usually inherit your file permissions. Selecting a
 project directory does not by itself keep the agent out of ``$HOME`` (API keys,
-SSH config, and other secrets). Prefer approval for commands and file changes,
-and for stronger isolation run the agent in a container that exposes only the
-directories it needs (`moat <https://github.com/AaltoRSE/moat>`__). Isolation
-does not make sensitive data safe to send to an external model provider, so the
+SSH config, and other secrets). Prefer approval for commands and file changes.
+
+On Triton, **`moat` is the highly recommended way** to isolate coding agents:
+it runs them in a container that exposes only the directories you choose
+(`moat <https://github.com/AaltoRSE/moat>`__). Isolation still does not make
+sensitive data safe to send to an external model provider, so the
 data-handling requirements above still apply.
 
 Put API keys in environment variables or the agent's secret store — not in a
@@ -252,9 +254,9 @@ Restrict permissions on any file that contains a credential.
 Getting started
 ---------------
 
-For configuring harnesses with ``moat`` / ``moat-install``, Triton skills and
-rules, the SciComp docs MCP (``search_scicomp_docs``), and a quick test, see
-:doc:`/triton/tut/ai-agentic-workflow`.
+For the recommended Triton setup with ``moat`` / ``moat-install``, Triton
+skills and rules, the SciComp docs MCP (``search_scicomp_docs``), and a quick
+test, see :doc:`/triton/tut/ai-agentic-workflow`.
 
 Further references:
 
