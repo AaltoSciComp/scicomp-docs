@@ -408,7 +408,7 @@ See also
   YOLO policy, and sandbox expectations
 * `docs MCP guide
   <https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__
-* `ASC LLM examples <https://github.com/AaltoSciComp/llm-examples>`__
+* `ASC agent configs <https://github.com/AaltoSciComp/llm-examples/tree/main/agent-configs>`__
 * `moat <https://github.com/AaltoRSE/moat>`__ — container sandbox for AI tools
 * `moat-install <https://github.com/AaltoRSE/moat-install>`__ — configure
   harnesses under a moat home base from one provider specification

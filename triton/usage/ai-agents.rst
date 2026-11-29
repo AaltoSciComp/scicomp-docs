@@ -258,8 +258,8 @@ rules, the SciComp docs MCP (``search_scicomp_docs``), and a quick test, see
 
 Further references:
 
-* `ASC LLM examples <https://github.com/AaltoSciComp/llm-examples>`__ —
-  connecting software to Aalto Azure OpenAI and the LLM Gateway
+* `ASC agent configs <https://github.com/AaltoSciComp/llm-examples/tree/main/agent-configs>`__ —
+  connecting coding agents to Aalto Azure OpenAI and the LLM Gateway
 * `docs MCP guide
   <https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__
 * `triton-skills <https://github.com/AaltoSciComp/triton-skills>`__ /
