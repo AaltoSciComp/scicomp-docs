@@ -194,7 +194,10 @@ agent skills for Triton-specific workflows and safety posture — not generic
 Slurm or Python tutorials.  On Triton, use the shared tree
 ``/scratch/shareddata/triton-skills/``.
 
-These skills are recommended for all Triton projects:
+These skills are recommended for all Triton projects as a shared baseline.
+They are not the only skills you can use: you may also add your own project
+or harness skills. Review any skill you write or import with the
+same care as third-party content (see the warning below).
 
 .. list-table::
    :header-rows: 1

@@ -31,7 +31,7 @@ It depends on your workflow. Here are some of the most common setups:
    `coding agent extensions <https://marketplace.visualstudio.com/search?term=ai%20code&target=VSCode&category=All%20categories&sortBy=Relevance>`__
    (GitHub Copilot, Cline, Claude Code, etc) without any remote SSH to Triton. Queries are
    sent to an external Large Language Model (LLM) provider and you should have an account
-   there (info on accounts at the bottom of this page). Nothing runs on Triton, so this is
+   there (see *Connecting agents to LLM APIs* below). Nothing runs on Triton, so this is
    fine from a cluster perspective, but you can still face many of the risks listed in the
    table below.
 
@@ -190,8 +190,11 @@ risks.
        than done: let's work on this together!
 
 
-Accounts to remote AI systems
-------------------------------
+Connecting agents to LLM APIs
+-----------------------------
+
+Which services and accounts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The coding agent itself is just a process that packages your code, questions, plans, and data
 into a clever "prompt" that is sent to a remote AI system — very similar to chatting with
@@ -205,6 +208,40 @@ GitHub Copilot allows some free credits for GitHub accounts that are
 teaching assistants or supervisors/mentors of other students or researchers). There are also
 Aalto-hosted options: the `local LLM gateway </aalto/llm-web-apis/>`__ and the
 `Aalto AI APIs <https://www.aalto.fi/en/services/aalto-ai-apis>`__.
+
+
+Configuring a custom or OpenAI-compatible API
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some agent harnesses can use a custom or OpenAI-compatible API instead of the
+vendor's default service.  The exact setting names differ between agents, but
+the setup usually requires:
+
+* the API provider or protocol (often ``openai`` or ``openai-compatible``);
+* the API base URL;
+* a model or Azure deployment name; and
+* an API key or other authentication token.
+
+To configure one:
+
+#. Request access to the service and obtain its current base URL, available
+   model names, and authentication instructions.
+#. Follow your agent's documentation for a custom provider or base URL.
+   Azure OpenAI may additionally require a deployment name and API version.
+#. Put credentials in environment variables or the agent's secret store, not
+   in a repository, rule, skill, prompt, shell history, or command-line
+   argument.  Restrict permissions on any file containing a credential.
+#. Start with a small test.
+
+On Triton, the recommended path is ``moat-install`` (see
+:doc:`/triton/tut/ai-agentic-workflow`).  For manual examples connecting
+coding agents to the `Aalto Azure OpenAI API
+<https://www.aalto.fi/en/services/aalto-ai-apis>`__ and the `Aalto LLM
+Gateway </aalto/llm-web-apis/>`__, see the `ASC agent configs
+<https://github.com/AaltoSciComp/llm-examples/tree/main/agent-configs>`__.
+
+If you are uncertain which service fits your use case or have problems
+configuring the agent, contact the :ref:`daily garage help session <garage>`.
 
 
 Policy notes for Triton
@@ -240,15 +277,14 @@ Agents and their commands usually inherit your file permissions. Selecting a
 project directory does not by itself keep the agent out of ``$HOME`` (API keys,
 SSH config, and other secrets). Prefer approval for commands and file changes.
 
-On Triton, `moat <https://github.com/AaltoRSE/moat>`__ is the highly
-recommended way to isolate coding agents: it runs them in a container that
-exposes only the directories you choose. Isolation still does not make
-sensitive data safe to send to an external model provider, so the
+On Triton, moat is the highly recommended way to isolate coding agents: it
+runs them in a container that exposes only the directories you choose. See
+:doc:`/triton/tut/ai-agentic-workflow` for setup. Even with moat, anything
+the agent can read may still be sent to an external model provider, so keep
+API keys in environment variables or the agent's secret store — not in a
+repository, rule, skill, prompt, shell history, or command-line argument —
+and restrict permissions on any file that contains a credential. Also, the
 data-handling requirements above still apply.
-
-Put API keys in environment variables or the agent's secret store — not in a
-repository, rule, skill, prompt, shell history, or command-line argument.
-Restrict permissions on any file that contains a credential.
 
 
 Getting started
