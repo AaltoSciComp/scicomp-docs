@@ -240,9 +240,9 @@ Agents and their commands usually inherit your file permissions. Selecting a
 project directory does not by itself keep the agent out of ``$HOME`` (API keys,
 SSH config, and other secrets). Prefer approval for commands and file changes.
 
-On Triton, **`moat` is the highly recommended way** to isolate coding agents:
-it runs them in a container that exposes only the directories you choose
-(`moat <https://github.com/AaltoRSE/moat>`__). Isolation still does not make
+On Triton, `moat <https://github.com/AaltoRSE/moat>`__ is the highly
+recommended way to isolate coding agents: it runs them in a container that
+exposes only the directories you choose. Isolation still does not make
 sensitive data safe to send to an external model provider, so the
 data-handling requirements above still apply.
 
