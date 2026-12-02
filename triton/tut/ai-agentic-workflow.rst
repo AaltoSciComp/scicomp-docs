@@ -126,6 +126,11 @@ An MCP (`Model Context Protocol
 harness.  On Triton, you can connect to the hosted SciComp Docs MCP.  It provides a documentation lookup tool, ``search_scicomp_docs``, which searches relevant
 pages and returns excerpts with published ``https://scicomp.aalto.fi/`` URLs.
 
+The endpoint ``https://docs.triton.aalto.fi/mcp/`` is reachable only from
+inside the Triton network — in practice when your agent runs on
+``code.triton.aalto.fi`` (SSH or Remote-SSH), including inside moat on that
+host. 
+
 Each harness has its own MCP settings location and syntax.  Examples for
 connecting to the SciComp Docs MCP:
 
@@ -309,6 +314,14 @@ your agent loads.
         <a href="https://github.com/AaltoSciComp/triton-skills/blob/main/triton-rules.md">triton-rules.md on GitHub</a>
         or <code>/scratch/shareddata/triton-skills/triton-rules.md</code> on Triton.</p>
       </noscript>
+
+.. note::
+
+   Moat constrains the agent process, not Slurm jobs it submits.  A job
+   started with ``sbatch`` or ``srun`` from inside moat runs on a compute
+   node as your normal cluster identity and can read or change files
+   outside the container mounts.  Always require approval before
+   submitting jobs, and review the job script first.
 
 For project rules, tell the agent which modules or containers to reuse,
 where data and job outputs go (not ``$HOME``), and the usual partition /

@@ -280,12 +280,18 @@ SSH config, and other secrets). Prefer approval for commands and file changes.
 
 On Triton, moat is the highly recommended way to isolate coding agents: it
 runs them in a container that exposes only the directories you choose. See
-:doc:`/triton/tut/ai-agentic-workflow` for setup. Even with moat, anything
-the agent can read may still be sent to an external model provider, so keep
-API keys in environment variables or the agent's secret store — not in a
-repository, rule, skill, prompt, shell history, or command-line argument —
-and restrict permissions on any file that contains a credential. Also, the
-data-handling requirements above still apply.
+:doc:`/triton/tut/ai-agentic-workflow` for setup. Moat only sandboxes the
+agent process itself: Slurm jobs submitted from inside moat (``sbatch``,
+``srun``, and similar) run on compute nodes under your normal cluster
+identity and are **not** limited to the container's mounts, so a job script
+can still reach or change files outside that sandbox. Require approval
+before submitting jobs, and review scripts as carefully as any other
+cluster command. Even with moat, anything the agent can read may still be
+sent to an external model provider, so keep API keys in environment
+variables or the agent's secret store — not in a repository, rule, skill,
+prompt, shell history, or command-line argument — and restrict permissions
+on any file that contains a credential. Also, the data-handling
+requirements above still apply.
 
 
 Getting started
