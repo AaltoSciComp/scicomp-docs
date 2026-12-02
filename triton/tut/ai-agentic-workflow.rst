@@ -46,7 +46,7 @@ the user's request.
 Harness
 ~~~~~~~
 
-Harness is a program that run agents. It starts giving agents a possibility of
+Harness is a program that runs agents. It starts giving agents a possibility of
 doing tool calls that can affect the real world.
 
 Typical tool calls include:
@@ -57,8 +57,8 @@ Typical tool calls include:
 - Running arbitrary command line commands
 
 Because harnesses run under your command line, they can do whatever you can do.
-This makes it imporant to limit the possibilities of what files the harnesses
-can access. Otherwise, if the agent so chooses, they can leak information to
+This makes it imporant to limit the possibilities of what the harnesses
+can access and do. Otherwise, if the agent so chooses, they can leak information to
 the LLM providers or run commands that could cause harm.
 
 Using moat to secure your harnesses
@@ -70,7 +70,7 @@ Configuring harnesses to use LLM endpoints
 In Triton we recommend that you use `moat <https://github.com/AaltoRSE/moat>`__
 to secure your harnesses.
 
-Moat help you control your agents by running the agents in containers. This
+Moat helps you to control your agents by running the agents in containers. This
 means that the agent will get a different home directory than your normal home
 directory and will only have access to the directories you give them access.
 
@@ -311,7 +311,7 @@ your agent loads.
       </noscript>
 
 For project rules, tell the agent which modules or containers to reuse,
-where data and job output go (not ``$HOME``), and the usual partition /
+where data and job outputs go (not ``$HOME``), and the usual partition /
 time / memory / CPU or GPU and array layout for this repository.  Example
 template (replace the placeholders)::
 

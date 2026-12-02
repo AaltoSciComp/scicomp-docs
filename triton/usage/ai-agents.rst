@@ -208,6 +208,7 @@ GitHub Copilot allows some free credits for GitHub accounts that are
 teaching assistants or supervisors/mentors of other students or researchers). There are also
 Aalto-hosted options: the `local LLM gateway </aalto/llm-web-apis/>`__ and the
 `Aalto AI APIs <https://www.aalto.fi/en/services/aalto-ai-apis>`__.
+The latter service (by ITS) gives access both to local models and external service providers that have contracts in place with Aalto for model usage.
 
 
 Configuring a custom or OpenAI-compatible API
@@ -263,7 +264,7 @@ Policy notes for Triton
 
    **Selecting a working directory or specifying some "skills" in the system
    prompt is not necessarily a security boundary.** Agents generally inherit
-   your filesystem permissions, and instructions or skills alone cannot
+   your filesystem permissions, and instructions and skills alone cannot
    guarantee safe behaviour.
 
    While sandboxing and containers can mitigate some risks, these protections
@@ -291,7 +292,7 @@ Getting started
 ---------------
 
 For the recommended Triton setup with ``moat`` / ``moat-install``, Triton
-skills and rules, the SciComp docs MCP (``search_scicomp_docs``), and a quick
+skills and rules, see the SciComp docs MCP (``search_scicomp_docs``), and do a quick
 test, see :doc:`/triton/tut/ai-agentic-workflow`.
 
 Further references:
@@ -303,4 +304,4 @@ Further references:
 * `triton-skills <https://github.com/AaltoSciComp/triton-skills>`__ /
   ``/scratch/shareddata/triton-skills/`` on Triton
 
-Ask at the :ref:`daily garage help session <garage>` if you need help.
+Ask at the :ref:`daily garage help session <garage>` for further help.
