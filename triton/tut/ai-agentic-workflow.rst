@@ -89,7 +89,7 @@ Full policy: :doc:`/triton/usage/ai-agents`.
 
          module load moat-agents
 
-         moat-install
+         moat-harness-conf
 
       When prompted, provide your LLM gateway key and/or Aalto Azure
       API key to the installation tool.
@@ -358,7 +358,7 @@ add Triton skills / rules / MCP inside the moat home, and run a short test.
 #. **Configure endpoints** (once)::
 
       module load moat-agents
-      moat-install
+      moat-harness-conf
 
    When prompted, provide your LLM gateway key and/or Aalto Azure API key.
    This runs on the login node and writes harness configs into moat's shared
@@ -427,6 +427,6 @@ See also
   <https://github.com/AaltoSciComp/llm-examples/blob/main/triton-mcp/docs-mcp.md>`__
 * `ASC agent configs <https://github.com/AaltoSciComp/llm-examples/tree/main/agent-configs>`__
 * `moat <https://github.com/AaltoRSE/moat>`__ — container sandbox for AI tools
-* `moat-install <https://github.com/AaltoRSE/moat-install>`__ — configure
+* `moat-harness-conf <https://github.com/AaltoRSE/moat-harness-conf>`__ — configure
   harnesses under a moat home base from one provider specification
 * Triton skills on the cluster: ``/scratch/shareddata/triton-skills``
