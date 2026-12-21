@@ -19,7 +19,8 @@ SciComp garage
 .. admonition:: Planned disruptions
    :class: important
 
-   * Winter Holiday Season: From Dec 21, 2026 until Jan 6, 2027 most of our staff are on holidays. In most days, there is no garage help session.
+   * Winter Holiday Season: From Dec 21, 2026 until Jan 6, 2027 most of our staff are on holidays. In most days, there is no garage help session.  Staff will occasionally watch the Triton issue tracker and SciComp chat (see :doc:`/help/index`) and provide help that way.
+   * In case Triton is not accessible, first check `this issue <https://version.aalto.fi/gitlab/AaltoScienceIT/triton/-/work_items/2086>`__ for known security downtime.
 
 ..
    * No planned disruptions.
