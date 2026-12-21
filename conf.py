@@ -57,7 +57,7 @@ optional_modules = [
     'sphinxext.rediraffe',
     'sphinx_localtime',
     ]
-if on_rtd or 'GITSTAMP' in os.environ:
+if False and (on_rtd or 'GITSTAMP' in os.environ):
     optional_modules.append('sphinx_gitstamp')
 for mod in optional_modules:
     try:
