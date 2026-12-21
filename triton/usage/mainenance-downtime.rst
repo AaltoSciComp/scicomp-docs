@@ -90,3 +90,12 @@ Communication about these things will happen via:
 
 Despite all this, we think that Triton is still a good long-term place
 for work, especially since it will get continual security updates.
+
+
+See also
+--------
+
+* CSC also has more downtime for security problems - see `their
+  recommendations for resilience to minimize the impact of these
+  downtimes
+  <https://docs.csc.fi/support/faq/preparing-for-service-breaks/>`__.
