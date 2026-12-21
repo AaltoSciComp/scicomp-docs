@@ -19,7 +19,7 @@ SciComp garage
 .. admonition:: Planned disruptions
    :class: important
 
-   * 2026 December 1: Internal development day, lower support level.
+   * Winter Holiday Season: From Dec 21, 2026 until Jan 6, 2027 most of our staff are on holidays. In most days, there is no garage help session.
 
 ..
    * No planned disruptions.
