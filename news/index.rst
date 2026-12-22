@@ -2,16 +2,27 @@
 News
 ====
 
-*Upcoming at Aalto:* `Python for Scientific Computing (Nov 24–26) </training/scip/python-for-scicomp-2026/>`__. *Upcoming at CSC / LUMI AI Factory:* `Containers in Supercomputing Environment (Nov 24–26) <https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__. Some of these workshops can give 1 ECTS: see `SCI-L1010 Scientific Computing Skills <https://mycourses.aalto.fi/course/view.php?id=50445>`__ for details. More: `CSC training calendar <https://csc.fi/en/training/>`__ | `RSE Seminar Series <https://aaltoscicomp.github.io/rse-training/seminars/>`__. Our SCI-L1010 course is now part of the `doctoralcourses.fi <https://www.doctoralcourses.fi/>`__ network, making it easier for doctoral students at partner Finnish universities to get credit for our courses (and CSC/LUMI training) across institutions.
+*Upcoming at Aalto:* `Triton users' group meeting (Jan 21) <https://www.aalto.fi/en/events/triton-users-group-meeting-21012027>`__, `CodeRefinery workshop (Mar 9–11 & 16–18) <https://coderefinery.github.io/2027-03-09-workshop/>`__. Some of these workshops can give 1 ECTS: see `SCI-L1010 Scientific Computing Skills <https://mycourses.aalto.fi/course/view.php?id=50445>`__ for details. More: `CSC training calendar <https://csc.fi/en/training/>`__ | `RSE Seminar Series <https://aaltoscicomp.github.io/rse-training/seminars/>`__. Our SCI-L1010 course is now part of the `doctoralcourses.fi <https://www.doctoralcourses.fi/>`__ network, making it easier for doctoral students at partner Finnish universities to get credit for our courses (and CSC/LUMI training) across institutions.
 
-New pages: `SECDATA </aalto/secdata/>`__ (guideline for Aalto's secure environment for confidential/secret research data), `Local LLM web APIs </aalto/llm-web-apis/>`__ (updated: dynamic model list, expanded compliance guidance), `AI Agents on Triton </triton/usage/ai-agents/>`__, `HPC Kitchen </scicomp/hpc-kitchen/>`__ (HPC video series). Join our `daily zoom garage </help/garage/>`__ for any scientific computing question.  `Follow us on Mastodon <https://fosstodon.org/@SciCompAalto>`__.
+New: `Getting started with AI assisted workflows </triton/tut/ai-agentic-workflow/>`__ (new tutorial; `AI Agents on Triton </triton/usage/ai-agents/>`__ updated), `GPU reference </triton/ref/gpu/>`__ now lists the enforced max CPUs per GPU. Earlier: `SECDATA </aalto/secdata/>`__ (guideline for Aalto's secure environment for confidential/secret research data), `Local LLM web APIs </aalto/llm-web-apis/>`__. Winter holidays: reduced support Dec 21, 2026 – Jan 6, 2027. Join our `daily zoom garage </help/garage/>`__ for any scientific computing question.  `Follow us on Mastodon <https://fosstodon.org/@SciCompAalto>`__.
+
+2027
+~~~~
+
+*Mar 9–11 & 16–18, 2027* (upcoming) `CodeRefinery workshop <https://coderefinery.github.io/2027-03-09-workshop/>`__ — free online workshop on Git, collaborative coding, reproducible research, documentation, testing and responsible use of generative AI in coding. Open to all researchers and students. 1 ECTS available.
+
+*Jan 21, 2027* (upcoming) `Triton users' group meeting <https://www.aalto.fi/en/events/triton-users-group-meeting-21012027>`__ — 13:00–15:00, hybrid (LUMI AI Factory AI Hub, TUAS + online via the garage Zoom). Come and hear about the past, present and future of Triton, and tell us your wishes for future developments. Please register if you come in person.
 
 2026
 ~~~~
 
-*Nov 24–26, 2026* (upcoming) `Containers in Supercomputing Environment <https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__ — by CSC. Online, three half-day sessions on building, running and deploying containers on supercomputers. 1 ECTS available.
+*Dec 21, 2026* Winter holidays: from Dec 21, 2026 until Jan 6, 2027 most of our staff are on holiday and there is no `garage </help/garage/>`__ on most days. The `maintenance and downtime page </triton/usage/mainenance-downtime/>`__ now links to CSC's advice on preparing for security service breaks.
 
-*Nov 24–26, 2026* (upcoming) `Python for Scientific Computing 2026 </training/scip/python-for-scicomp-2026/>`__ — our online course on NumPy, Pandas, Matplotlib and other scientific Python tools, streamed via Twitch with CodeRefinery.
+*Dec 2, 2026* New tutorial: `Getting started with AI assisted workflows </triton/tut/ai-agentic-workflow/>`__ — how to set up and use AI coding agents on Triton. The `GPU reference </triton/ref/gpu/>`__ now lists the enforced maximum number of CPUs per GPU for each partition.
+
+*Nov 24–26, 2026* `Containers in Supercomputing Environment <https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__ — by CSC. Online, three half-day sessions on building, running and deploying containers on supercomputers. 1 ECTS available.
+
+*Nov 24–26, 2026* `Python for Scientific Computing 2026 </training/scip/python-for-scicomp-2026/>`__ — our online course on NumPy, Pandas, Matplotlib and other scientific Python tools, streamed via Twitch with CodeRefinery.
 
 *Nov 10, 2026* `Doing qualitative research in conversation with AI <https://www.aalto.fi/en/events/doing-qualitative-research-in-conversation-with-ai-nov-10-2026>`__ — hybrid workshop at the LUMI AI Factory AI Hub (TUAS) on using generative AI in interpretive research: ethics, responsible conduct, and data security.
 

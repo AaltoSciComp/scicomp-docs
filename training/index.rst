@@ -22,8 +22,8 @@ and/or Python, Matlab and many others.
 If you are interested in a re-run of our past courses or if you want
 to suggest a new course, `please take this survey <https://link.webropol.com/s/scipod>`__.
 
-*Upcoming at Aalto:* :doc:`Python for Scientific Computing (Nov 24–26) <scip/python-for-scicomp-2026>`.
-*Upcoming at CSC / LUMI AI Factory:* `Containers in Supercomputing Environment (Nov 24–26) <https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__.
+*Upcoming at Aalto:* `Triton users' group meeting (Jan 21) <https://www.aalto.fi/en/events/triton-users-group-meeting-21012027>`__,
+`CodeRefinery workshop (Mar 9–11 & 16–18) <https://coderefinery.github.io/2027-03-09-workshop/>`__.
 Some of these workshops can give 1 ECTS: see `SCI-L1010 Scientific Computing Skills
 <https://mycourses.aalto.fi/course/view.php?id=50445>`__ for which events qualify and the requirements.
 More: `CSC training calendar <https://csc.fi/en/training/>`__ | `RSE Seminar Series <https://aaltoscicomp.github.io/rse-training/seminars/>`__.
@@ -32,7 +32,6 @@ Our SCI-L1010 course is now part of the `doctoralcourses.fi <https://www.doctora
 .. toctree::
    :maxdepth: 1
 
-   scip/python-for-scicomp-2026
    Take the survey! Request a re-run of past courses / new courses <https://link.webropol.com/s/scipod>
    scip/index
 
@@ -47,16 +46,17 @@ Our SCI-L1010 course is now part of the `doctoralcourses.fi <https://www.doctora
 
 **Upcoming Aalto courses and workshops**
 
-*Nov 24–26, 2026* :doc:`Python for Scientific Computing 2026 <scip/python-for-scicomp-2026>` —
-NumPy, Pandas, Matplotlib and other scientific Python tools.
-Online, streamed via Twitch with CodeRefinery.
+*Jan 21, 2027, 13:00–15:00* `Triton users' group meeting
+<https://www.aalto.fi/en/events/triton-users-group-meeting-21012027>`__ —
+past, present and future of Triton, with open discussion and requests for future developments.
+Hybrid: LUMI AI Factory AI Hub, TUAS 4th floor + online via the :doc:`garage </help/garage>` Zoom.
+Please `register <https://link.webropol.com/ep/tritonusers27>`__ if you come in person.
 
-**Upcoming CSC / LUMI AI Factory courses**
-
-*Nov 24–26, 2026* `Containers in Supercomputing Environment
-<https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__ —
-building, running and deploying containers on supercomputers.
-Online, three half-day sessions.
+*Mar 9–11 & 16–18, 2027* `CodeRefinery workshop
+<https://coderefinery.github.io/2027-03-09-workshop/>`__ —
+Git, collaborative coding, reproducible research, documentation, testing,
+and responsible use of generative AI in coding.
+Online, streamed via Twitch. Free, `register here <https://indico.neic.no/event/303/>`__.
 
 Some of these workshops can give 1 ECTS: see `SCI-L1010 Scientific Computing Skills
 <https://mycourses.aalto.fi/course/view.php?id=50445>`__ for which events qualify and the requirements.

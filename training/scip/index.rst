@@ -103,3 +103,5 @@ deleted.  This series has existed since 2016.
 - `Roihu NVIDIA GH200 Training (with CSC) <https://csc.fi/en/training-calendar/roihu-nvidia-gh200-training/>`__ (Sep 14–15, 2026)
 - `CodeRefinery September 2026 <https://coderefinery.github.io/2026-09-22-workshop/>`__ (Sep 22–Oct 1, 2026)
 - `Data Analysis with R (with CSC) <https://csc.fi/en/training-calendar/data-analysis-with-r-7/>`__ (Sep 24–25, 2026)
+- :doc:`Python for Scientific Computing 2026 <python-for-scicomp-2026>` (Nov 24–26, 2026)
+- `Containers in Supercomputing Environment (with CSC) <https://csc.fi/en/training-calendar/containers-in-supercomputing-environment-2/>`__ (Nov 24–26, 2026)
